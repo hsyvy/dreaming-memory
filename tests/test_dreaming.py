@@ -116,6 +116,7 @@ class StoreTests(unittest.TestCase):
         self.assertTrue(all(len(body) <= 1500 for _h, body in chunks))
         self.assertEqual(chunks[1][0], "Title › Part")
         self.assertEqual(query_terms("What is the port of the Billing service?"), ["port", "billing", "service"])
+        self.assertEqual(query_terms("Какой порт у Биллинга?"), ["какой", "порт", "биллинга"])
 
 
 class DreamTests(unittest.TestCase):
