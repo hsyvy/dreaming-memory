@@ -27,7 +27,7 @@ from typing import Iterable, Optional
 INDEX = "index.md"
 WRITABLE_DIRS = ("notes", "wiki")
 LINK_RE = re.compile(r"\[\[([^\]\|#\n]+)(?:[#\|][^\]\n]*)?\]\]")
-_TOKEN_RE = re.compile(r"[A-Za-z0-9_]{2,}")
+_TOKEN_RE = re.compile(r"\w{2,}")  # Unicode, so non-Latin queries reach the FTS index too
 _SAFE_SESSION_RE = re.compile(r"[^A-Za-z0-9_.-]")
 _STOPWORDS = frozenset("""
 a about above after again all also am an and any are as at be because been before being below
